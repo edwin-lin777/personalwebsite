@@ -316,3 +316,20 @@ body:has(.desk-home) { overflow-x:clip; background:linear-gradient(180deg,#fff 0
   .gallery-image { height:280px; padding:8px; }
   .image-options button { font-size:10px; padding:8px; }
 }
+
+/* Recorded project demos, with playback controlled by the visitor. */
+.project-video { display:block; width:100%; height:100%; border:0; }
+.preview-capture.preview-video { margin:0; border-radius:0; background:#000; }
+.gallery-video { aspect-ratio:16 / 9; background:#000; }
+.project-gallery figcaption a { text-decoration:underline; text-underline-offset:3px; }
+
+.work-details-link { display:block; border-radius:4px; }
+.work-details-link > p { font-size:12px; color:var(--muted); margin-top:7px; }
+.work-details-cta { display:inline-flex; align-items:center; gap:12px; margin-top:12px; padding:8px 12px; border:1px solid currentColor; border-radius:4px; font-size:12px; font-weight:600; }
+.work-details-link:hover .work-details-cta { background:var(--soft); }
+.benchmark-table-wrap { margin:16px 0; }
+.benchmark-table { width:100%; border-collapse:collapse; font-size:13px; }
+.benchmark-table caption { text-align:left; margin-bottom:10px; color:var(--muted); font-size:12px; }
+.benchmark-table th,.benchmark-table td { padding:10px 6px; border-bottom:1px solid var(--line); text-align:left; }
+.benchmark-table tbody th { font-weight:400; }
+.benchmark-table td { white-space:nowrap; }

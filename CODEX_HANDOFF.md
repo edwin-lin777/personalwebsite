@@ -152,3 +152,9 @@ This is a local source handoff. No GitHub remote, public website, deployment, or
 - 2026-10-14 Pooh crop: Edwin requested a tighter crop after the full-image version. Favicon generator now extracts a 72px square at (44,0) from the supplied JPG, focusing on Pooh's face and ears without AI edits. Source stays intact; all icon formats regenerated, small-size previews checked, typecheck/build passed.
 
 - 2026-10-14: Undid the tight Pooh crop at Edwin's request. Restored the full supplied artwork, proportionally fitted with white padding, across all favicon formats.
+
+- 2026-10-20: Added Headroom under LA AI Hacks, first in the hackathon collection, with /projects/headroom, the original Devpost benchmark slide, and Devpost/demo/repository links. Edwin confirmed he worked on benchmarking; individual contribution copy stays at that scope. Team product and benchmark context come from the supplied Devpost entry. Removed the LA Hacks upcoming placeholder.
+
+- 2026-10-20 refinement: Expanded Headroom copy to explain cash timing, shortfalls and payment-term adjustments. Replaced its card and detail image with the YouTube demo from Devpost (e6aDBxKzKCQ), labeled as a recording with no autoplay. Card navigation is separate from the player. Typecheck/build passed; desktop/mobile embeds rendered with no horizontal overflow.
+
+- 2026-10-20 technical details: Made the Headroom card text a single link with a visible View project & technical details CTA, separate from the playable video. Added data-driven architecture sections and the sourced Jev benchmark table, including component-test limitations. Personal contribution remains benchmarking. Typecheck/build passed; desktop/mobile navigation and overflow checked.

@@ -49,7 +49,17 @@ export function ProjectWindow() {
       <div key={collection} ref={rail} id="work-panel" className="work-rail" role="tabpanel" aria-labelledby={`${collection}-tab`} tabIndex={0} onKeyDown={event => {
         if (event.target === event.currentTarget && (event.key === "ArrowLeft" || event.key === "ArrowRight")) { event.preventDefault(); scroll(event.key === "ArrowLeft" ? -1 : 1); }
       }}>
-        {items.map((project, index) => <Link href={`/projects/${project.slug}`} className="work-card" key={project.slug}>
+        {items.map((project, index) => project.youtubeId ? <article className="work-card" key={project.slug}>
+          <div className="work-image"><ProjectPreview project={project} /></div>
+          <Link href={`/projects/${project.slug}`} className="work-details-link" aria-label={`${project.title}: view project and technical details`}>
+          <div className="work-card-heading">
+            <span className="work-number">0{index + 1}</span><h2>{project.category}</h2><span aria-hidden="true">↗</span>
+          </div>
+          <p>{project.summary}</p>
+          <div className="work-meta"><span className="work-category">{project.title}</span></div>
+          <span className="work-details-cta">View project &amp; technical details <span aria-hidden="true">↗</span></span>
+          </Link>
+        </article> : <Link href={`/projects/${project.slug}`} className="work-card" key={project.slug}>
           <div className="work-image">
             <ProjectPreview project={project} />
           </div>

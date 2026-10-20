@@ -9,3 +9,5 @@
 Captures are unchanged. `ProjectScreenshot` applies the viewports declared in `src/data/projects.ts` and clips content outside them, preserving aspect ratios. Recording browser chrome is excluded by these viewports. The downloaded video working copies were removed after extracting frames; recordings remain hosted at their existing URLs.
 
 BS Liquidity's stack was verified against the matching local `finance-dashboard` package/source (Next.js, TypeScript, Tailwind CSS). No application code was imported into the portfolio.
+
+- **Headroom (2026-10-20):** original 1800?1200 benchmark slide from the user-supplied Devpost entry, https://devpost.com/software/headroom-dcu618. Source image: https://d112y698adiu2z.cloudfront.net/photos/production/software_photos/005/618/187/datas/original.png. Preserved unchanged in public/projects/headroom-benchmark.png; labeled as recorded benchmark results. Figures describe the recorded Jev component test, not customer outcomes. Edwin confirmed his contribution was benchmarking.

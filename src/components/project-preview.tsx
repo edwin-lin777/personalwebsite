@@ -1,7 +1,12 @@
 import type { Project } from "@/data/projects";
 import { ProjectScreenshot } from "./project-screenshot";
+import { ProjectVideo } from "./project-video";
 
 export function ProjectPreview({ project }: { project: Project }) {
+  if (project.youtubeId) return <div className="project-preview">
+    <div className="preview-bar"><span>{project.title}</span><span>Demo recording</span></div>
+    <div className="preview-capture preview-video"><ProjectVideo id={project.youtubeId} title={project.title} /></div>
+  </div>;
   const image = project.preview ?? project.images[0];
   if (!image) return null;
   const kind = image.kind ?? (project.recordingUrl ? "recording" : "screenshot");
