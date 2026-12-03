@@ -67,7 +67,7 @@ The draft reference in `design/combined-reference.html` is the selected design's
 - MIT: Emissions vs. Shipping Cost Optimizer, Team Diluted, partner Array Technologies. Edwin built frontend/dashboards and integrated FastAPI.
 - Navi$: Hack the Globe, third of 50 teams. Individual contribution has not been specified precisely; the page describes the team product rather than inventing Edwin's role.
 - Hobbies: photography/video/mountain biking; Fujifilm X100VI. Six photo collage sheets supplied and added to the collection.
-- LA AI Hacks and Cal Hacks: only add their projects after they exist and Edwin supplies details.
+- Mangekyo: Cal Hacks 13.0, team with James Weng; won the Hyphenate track (The Hyphenated Enterprise: Autonomous Systems for Finance). Copy comes from the supplied Devpost write-up. Edwin's individual contribution is not specified, so the page describes the team product under "The project". No images or repo link supplied yet.
 
 ## Remaining content decisions
 
@@ -158,3 +158,7 @@ This is a local source handoff. No GitHub remote, public website, deployment, or
 - 2026-10-20 refinement: Expanded Headroom copy to explain cash timing, shortfalls and payment-term adjustments. Replaced its card and detail image with the YouTube demo from Devpost (e6aDBxKzKCQ), labeled as a recording with no autoplay. Card navigation is separate from the player. Typecheck/build passed; desktop/mobile embeds rendered with no horizontal overflow.
 
 - 2026-10-20 technical details: Made the Headroom card text a single link with a visible View project & technical details CTA, separate from the playable video. Added data-driven architecture sections and the sourced Jev benchmark table, including component-test limitations. Personal contribution remains benchmarking. Typecheck/build passed; desktop/mobile navigation and overflow checked.
+
+- 2026-12-01: Removed Headroom (LA AI Hacks) and its benchmark image at Edwin's request. Added Mangekyo under Cal Hacks with a Track winner badge, /projects/mangekyo, technical sections from Devpost, and a Devpost link. Devpost blocked automated fetches, so it has no gallery images; cards and detail pages now fall back to a text overview. Removed the Cal Hacks upcoming placeholder. The contributionTitle field replaces the hard-coded Navi$ heading check. Typecheck and build passed.
+
+- 2026-12-02: Added the Mangekyo YouTube demo (BtL7Z_5xcDw, from Devpost) as its card and detail-page header, labeled Demo recording, no autoplay. Video card headers now show the placement badge (Track winner) when one exists. Typecheck and build passed.

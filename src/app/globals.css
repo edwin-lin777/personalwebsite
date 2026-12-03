@@ -305,6 +305,12 @@ body:has(.desk-home) { overflow-x:clip; background:linear-gradient(180deg,#fff 0
 .preview-rewards-engine .preview-capture { background:#152a31; box-shadow:none; margin:0; }
 .preview-steel-imports { background:#e6ece7; }
 .preview-navis { background:#e7ebf4; }
+.preview-mangekyo { background:#1b1416; }
+.preview-mangekyo .preview-bar { background:#261c1f; border-color:#3d2c30; color:#eadfe0; }
+.preview-mangekyo .preview-bar .preview-placement { color:#f1d48a; }
+.preview-capture.preview-text { display:flex; flex-direction:column; justify-content:center; gap:8px; padding:0 24px; background:#120d0e; box-shadow:none; }
+.preview-text strong { font:400 34px/1.05 var(--serif); letter-spacing:-1px; color:#f4eeee; }
+.preview-text span { font:12px/1.5 var(--sans); color:#b9a9ab; }
 .gallery-image { height:clamp(280px,43vw,540px); padding:18px; background:#eef1f3; }
 .gallery-image > .project-screenshot { border-radius:4px; }
 .image-options { flex-wrap:wrap; }

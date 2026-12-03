@@ -13,6 +13,7 @@ export type Project = {
   summary: string;
   description: string;
   contribution: string;
+  contributionTitle?: string;
   stack: string[];
   highlights: string[];
   images: ProjectImage[];
@@ -32,41 +33,28 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "headroom", title: "Headroom", subtitle: "Cash-flow planning & AI benchmarking",
-    category: "LA AI Hacks",
-    summary: "Helps small businesses take on new jobs by forecasting cash shortfalls and finding payment-term changes that keep payroll and bills covered.",
-    description: "Headroom helps small businesses answer a practical question: can we take on this job and still cover payroll, suppliers and other bills? It brings together company books, reviewed contract terms and supporting evidence to model when money comes in and goes out. When a job creates a cash shortfall, it shows why and finds the smallest supported payment-timing change within the allowed options, such as moving part of the final payment into an upfront deposit without changing the contract total. AI helps interpret evidence; a deterministic engine calculates the cash scenarios, and proposed terms remain subject to owner review. The demo uses synthetic books and constructed scenarios.",
-    contribution: "I worked on the benchmarking for Headroom.",
-    stack: ["Next.js", "React", "TypeScript"],
+    slug: "mangekyo", title: "Mangekyo", subtitle: "Visual auditing for autonomous trust finance",
+    category: "Cal Hacks",
+    placement: "Track winner",
+    summary: "Autonomous trust-account agents with a visual auditor that records what each agent saw and did, so humans can trace and correct mistakes.",
+    description: "Mangekyo is an autonomous trust-account management platform for businesses that hold client funds, such as law firms and custodial platforms. Specialized agents handle document processing, fund-ownership verification, three-way reconciliation, independent verification and compliance. A separate visual auditing agent records what each agent reads and changes as Git-like snapshots. When conflicting evidence triggers an escalation, reviewers can trace the workflow to a specific snapshot, inspect the evidence and steer the agent onto a corrected branch without losing the original history. Built at Cal Hacks 13.0, where it won the Hyphenate track: The Hyphenated Enterprise: Autonomous Systems for Finance. The demo runs on a synthetic ERP sandbox.",
+    contribution: "Specialized finance agents run reconciliation and compliance tasks while an independent auditing agent captures their screenshots, document parsing and database reads and writes. Reviewers investigate escalations through annotated snapshots, chat and voice.",
+    contributionTitle: "The project",
+    stack: ["Next.js", "TypeScript", "Convex", "Playwright"],
     highlights: [
-      "Trace cash shortfalls to dated commitments and payment terms across collection scenarios.",
-      "Explore deposit and installment adjustments while preserving the total contract value.",
-      "Flag missing or conflicting evidence instead of treating unknown information as cash in the bank.",
-      "Benchmark evidence-checking changes against a fixed evaluator, comparing correctness, model requests, tokens and request time.",
+      "Record agent observations and decisions as versioned snapshots in a navigable execution graph.",
+      "Trace an escalation to the exact document fields behind a decision.",
+      "Steer an agent from a chosen snapshot onto a corrected branch while preserving the original history.",
+      "In the synthetic ERP demo, identify a $33,750 trust-account discrepancy and produce a corrected financial draft with an audit trail.",
     ],
     technicalSections: [
-      { title: "Contract extraction and evidence", body: "The team fine-tuned Qwen through Veri to propose structured payment rules, including amount references, AND/OR conditions and invoice timing. Schema, reference and business-rule checks precede owner review. TypeSafe's Jev evaluates whether supporting evidence satisfies a prerequisite, leaves it unknown or conflicts with it." },
-      { title: "Deterministic cash-flow engine", body: "A TypeScript engine models dated obligations using integer cents, conservative ordering for same-day events and bounded joint scenarios. Invoice eligibility, invoice issuance, payment due dates and bank settlement are separate events. Proposed timing adjustments preserve the contract total and are checked against every declared scenario." },
-      { title: "Benchmarking approach", body: "The MetaHarness uses Claude to propose bounded changes to evidence selection, batching and dependency-aware caching. A separate fixed evaluator checks correctness and useful coverage before accepting a candidate. Candidates cannot change the expected answers, financial rules or pass criteria. Recorded experiments compare model requests, token usage and request time alongside answer quality." },
-      { title: "Quality gates and limitations", body: "The extraction evaluation compares models on the same untouched synthetic clauses, prompts, schema and decoding settings. The V5 candidate improved some measures but failed the fixed promotion gate, so the cash demo retains reviewed inputs. The public app replays recorded provider experiments; visitors do not launch training jobs or spend model credits." },
+      { title: "Autonomous finance system", body: "CREAO orchestrates specialized agents built on Gemini, Claude and ChatGPT for document intake, ownership matching, independent verification, reconciliation and compliance. Agent proposals are checked against financial records, permissions and deterministic accounting rules. The app uses Next.js, React, TypeScript and Tailwind CSS, with Convex for real-time sync, task management and persistent records." },
+      { title: "Visual auditing agent", body: "Playwright and Chromium capture browser interactions, screenshots, document parsing and execution events. Observations are organized into versioned snapshots shown in a React Flow graph. Reviewers can question the agent through Claude chat with Fish Audio text-to-speech." },
+      { title: "Corrections and memory", body: "Steering creates a new execution branch rather than erasing the mistake, and completed financial transactions stay within authorization boundaries. Validated corrections are stored in Convex as versioned agent memory and potential fine-tuning data for future runs." },
     ],
-    benchmark: {
-      context: "The recorded Jev 1.14 component test covered seven simulated updates and 21 scored evidence checks.",
-      rows: [
-        { metric: "Evidence checks scored correct", before: "20 / 21", after: "20 / 21" },
-        { metric: "Model requests", before: "18", after: "6" },
-        { metric: "Input tokens", before: "12,666", after: "3,998" },
-        { metric: "Summed model-request time", before: "2,771 ms", after: "832 ms" },
-      ],
-      note: "One error remained in each run. These are recorded component results, not end-to-end app latency, customer savings or general model accuracy.",
-    },
-    images: [
-      { src: "/projects/headroom-benchmark.png", alt: "Headroom benchmark slide comparing correctness, model requests, tokens and request time in a recorded Jev component test", label: "Recorded benchmark results", kind: "screenshot", width: 1800, height: 1200 },
-    ],
-    devpostUrl: "https://devpost.com/software/headroom-dcu618",
-    youtubeId: "e6aDBxKzKCQ",
-    codeUrl: "https://github.com/ManagementMO/headroom",
-    liveUrl: "https://headroom-lahacks.vercel.app",
+    images: [],
+    devpostUrl: "https://devpost.com/software/mangekyo",
+    youtubeId: "BtL7Z_5xcDw",
   },
   {
     slug: "aipm", title: "Quantitative Portfolio Engine", subtitle: "Portfolio analytics",
@@ -125,6 +113,7 @@ export const projects: Project[] = [
     category: "Hack the Globe", summary: "Energy support, easier to find.",
     placement: "3rd place",
     description: "A platform that matches households with energy subsidies through rules-based eligibility and a dashboard that makes next steps clear. Our team placed third out of 50 teams at Hack the Globe.",
+    contributionTitle: "The project",
     contribution: "The project combines an eligibility questionnaire with a dashboard of relevant programs, estimated savings, and application steps.",
     stack: ["Next.js"],
     highlights: ["Match household information with energy-program eligibility rules.", "Bring eligible programs and next steps into one dashboard.", "Help users track application progress and required documents."],
@@ -136,10 +125,6 @@ export const projects: Project[] = [
   },
 ];
 
-// Upcoming placeholders stay separate from completed work and have no detail routes.
-export const upcomingProjects = [
-  { name: "Cal Hacks", note: "Project to come after the hackathon." },
-];
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);
