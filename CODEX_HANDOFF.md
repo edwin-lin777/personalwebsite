@@ -162,3 +162,5 @@ This is a local source handoff. No GitHub remote, public website, deployment, or
 - 2026-12-01: Removed Headroom (LA AI Hacks) and its benchmark image at Edwin's request. Added Mangekyo under Cal Hacks with a Track winner badge, /projects/mangekyo, technical sections from Devpost, and a Devpost link. Devpost blocked automated fetches, so it has no gallery images; cards and detail pages now fall back to a text overview. Removed the Cal Hacks upcoming placeholder. The contributionTitle field replaces the hard-coded Navi$ heading check. Typecheck and build passed.
 
 - 2026-12-02: Added the Mangekyo YouTube demo (BtL7Z_5xcDw, from Devpost) as its card and detail-page header, labeled Demo recording, no autoplay. Video card headers now show the placement badge (Track winner) when one exists. Typecheck and build passed.
+
+- 2026-12-29: Upgraded Next.js 16.4.0 to 16.5.3 for security advisories (npm audit now reports 0 vulnerabilities). No source changes needed. Typecheck and clean build passed; all routes and referenced images returned 200 from a local production server.
