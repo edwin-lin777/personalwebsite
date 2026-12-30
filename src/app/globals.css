@@ -339,3 +339,19 @@ body:has(.desk-home) { overflow-x:clip; background:linear-gradient(180deg,#fff 0
 .benchmark-table th,.benchmark-table td { padding:10px 6px; border-bottom:1px solid var(--line); text-align:left; }
 .benchmark-table tbody th { font-weight:400; }
 .benchmark-table td { white-space:nowrap; }
+
+/* Sunset over water in halftone dots behind the intro. The homepage is dark from the top down. */
+body:has(.desk-home) { background:#0a0b11; }
+.scene-stage { grid-column:1/-1; }
+.scene-band { position:absolute; z-index:-1; pointer-events:none; left:calc(50% - 50vw); top:0; width:100vw; height:600px; overflow:hidden; opacity:0; transition:opacity .6s ease; mask-image:linear-gradient(180deg,#000 62%,transparent 100%); }
+.scene-band[data-ready=true] { opacity:1; }
+.scene-band canvas { position:absolute; inset:0; display:block; width:100%; height:100%; }
+.scene-glow { filter:blur(7px) saturate(1.5); mix-blend-mode:screen; opacity:.85; }
+.desk-home .desk-intro, .desk-home .desk-intro .intro-hello { color:#f4f2ec; text-shadow:0 1px 14px #000c; }
+.desk-home .desk-intro .intro-hello { color:#d0d0cb; }
+.desk-home .desk-intro-line { color:#f4f2ec; }
+.desk-home .desk-intro::before { background:radial-gradient(ellipse closest-side,#0a0b1190 30%,#0a0b1150 65%,transparent 100%); }
+.desk-home .music-heading h2 { color:#f4f2ec; text-shadow:0 1px 8px #000; }
+.desk-home .social-icons a { background:#f4f2ec; color:#111; }
+.desk-home .social-icons a:hover { background:#fff; }
+.desk-home .desk-intro a:focus-visible, .desk-home .social-icons a:focus-visible, .desk-home .desk-margin-note a:focus-visible { outline-color:#fff; }

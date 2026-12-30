@@ -4,7 +4,7 @@ import { featuredPhoto } from "@/data/photos";
 import { photography } from "@/data/photography";
 import { MusicWidget } from "@/components/music-widget";
 import { ProjectWindow } from "@/components/project-window";
-import { CarBackground } from "@/components/car-background";
+import { SunsetBackground } from "@/components/sunset-background";
 
 export default function Home() {
   return (
@@ -30,7 +30,7 @@ export default function Home() {
           <p>{photography.cameraHistory}</p>
         </div>
       </aside>
-      <CarBackground />
+      <SunsetBackground />
     </main>
   );
 }
